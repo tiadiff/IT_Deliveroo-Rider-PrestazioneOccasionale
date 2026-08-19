@@ -47,7 +47,7 @@ L'app fornisce una dashboard centrale da cui è possibile:
 - Visualizzare lo storico nella griglia dati e navigare tra i mesi.
 - Consultare la reportistica giornaliera e annuale, supportata dai grafici.
 
-*(Suggerimento: aggiungi qui gli screenshot dell'applicazione per mostrare la dashboard e la modalità scura!)*
+<img width="811" height="489" alt="image" src="https://github.com/user-attachments/assets/63b7c301-b061-4cab-b192-6af290b257bf" />
 
 ## 🤝 Contributi
 
