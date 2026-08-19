@@ -283,8 +283,92 @@
                 </Grid>
             </TabItem>
 
+            <!-- TAB 3.5: SETTIMANA -->
+            <TabItem Header="Settimana" Margin="22,0,-46,0">
+                <Grid Margin="0,20,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Margin="0,0,0,20" Orientation="Horizontal">
+                        <DatePicker x:Name="dpStatWeek" Width="200" HorizontalAlignment="Left" Margin="0,0,15,0"/>
+                        <Label x:Name="lblSettimanaRange" Content="Settimana: - " VerticalAlignment="Center" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource FgText}"/>
+                    </StackPanel>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <!-- WRAPPANEL: Le card vanno a capo da sole -->
+                            <WrapPanel>
+                                <!-- BOX 1: Lordo -->
+                                <Border Style="{StaticResource ModernCardBase}" Background="{DynamicResource BgCardLordo}" BorderBrush="{DynamicResource BorderCardLordo}" BorderThickness="2" Width="327">
+                                    <StackPanel>
+                                        <TextBlock Text="Lordo Settimana" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource FgCardLordo}"/>
+                                        <TextBlock x:Name="tbLordoSettimana" Text="€ 0.00" FontSize="32" FontWeight="Bold" Foreground="{DynamicResource FgCardLordo}" Margin="0,10,0,0"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- BOX 2: Netto Bonificato -->
+                                <Border Style="{StaticResource ModernCardBase}" Background="{DynamicResource BgCardNettoB}" BorderBrush="{DynamicResource BorderCardNettoB}" BorderThickness="2">
+                                    <StackPanel>
+                                        <TextBlock FontSize="15" FontWeight="Bold" Foreground="{DynamicResource FgCardNettoB}" TextWrapping="Wrap"><Run Text="-"/><Run Text="20%"/><Run Text=" (P.Occasionale)"/></TextBlock>
+                                        <TextBlock x:Name="tbNettoBonificatoSettimana" Text="€ 0.00" FontSize="32" FontWeight="Bold" Foreground="{DynamicResource FgCardNettoB}" Margin="0,10,0,0"/>
+                                        <TextBlock FontSize="11" Foreground="{DynamicResource FgMuted}" Margin="0,5,0,0" FontStyle="Italic"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- BOX 3: Spese Carburante -->
+                                <Border Style="{StaticResource ModernCardBase}" Background="{DynamicResource BgCardSpese}" BorderBrush="{DynamicResource BorderCardSpese}" BorderThickness="2">
+                                    <StackPanel>
+                                        <TextBlock Text="Spese Carburante" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource FgCardSpese}"/>
+                                        <TextBlock x:Name="tbSpeseCarburanteSettimana" Text="€ 0.00" FontSize="32" FontWeight="Bold" Foreground="{DynamicResource FgCardSpese}" Margin="0,10,0,0"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- BOX 4: Accumulo 730 -->
+                                <Border Style="{StaticResource ModernCardBase}" Background="{DynamicResource BgCard730}" BorderBrush="{DynamicResource BorderCard730}" BorderThickness="2">
+                                    <StackPanel>
+                                        <TextBlock FontSize="15" FontWeight="Bold" Foreground="{DynamicResource FgCard730}"><Run Text="Accumulo "/><Run Language="it-it" Text="sul 730"/></TextBlock>
+                                        <TextBlock x:Name="tbAccumulo730Settimana" Text="€ 0.00" FontSize="32" FontWeight="Bold" Foreground="{DynamicResource FgCard730}" Margin="0,10,0,0"/>
+                                        <TextBlock FontSize="11" Foreground="{DynamicResource FgMuted}" FontStyle="Italic" Text="Rimborsati l'anno fiscale successivo" Height="24"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- BOX 5: Netto Reale (più grande) -->
+                                <Border Style="{StaticResource ModernCardBase}" Width="350" Background="{DynamicResource BgCardNettoR}" BorderBrush="{DynamicResource BorderCardNettoR}" BorderThickness="3">
+                                    <StackPanel>
+                                        <TextBlock FontSize="17" FontWeight="Bold" Foreground="{DynamicResource FgCardNettoR}"><Run Text="Netto"/><Run Language="it-it" Text=" settimana"/></TextBlock>
+                                        <TextBlock x:Name="tbNettoRealeTascaSettimana" Text="€ 0.00" FontSize="36" FontWeight="Black" Foreground="{DynamicResource FgCardNettoR}" Margin="0,5,0,0"/>
+                                        <TextBlock Text="Soldi che finiscono in tasca" FontSize="12" Foreground="{DynamicResource SubFgCardNettoR}" Margin="0,5,0,0" FontStyle="Italic"/>
+                                    </StackPanel>
+                                </Border>
+                            </WrapPanel>
+
+                            <!-- Statistiche e Voto -->
+                            <Border Style="{StaticResource ModernCardBase}" Width="615" Height="Auto" HorizontalAlignment="Left" Background="{DynamicResource BgWindow}" BorderBrush="{DynamicResource BorderInput}" BorderThickness="1">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <Label x:Name="lblConsegneSettimana" Content="Numero consegne: 0" FontSize="14" FontWeight="Medium" Foreground="{DynamicResource FgStatsLabels}"/>
+                                        <Label x:Name="lblKmSettimana" Content="Km percorsi: 0.0 km" FontSize="14" FontWeight="Medium" Foreground="{DynamicResource FgStatsLabels}"/>
+                                        <Label x:Name="lblConsumoSettimana" Content="Consumo registrato: - km/litro" FontSize="14" FontWeight="Medium" Foreground="{DynamicResource FgStatsLabels}"/>
+                                        <Label x:Name="lblIncidenzaSettimana" Content="Incidenza carburante: - %" FontSize="14" FontWeight="Medium" Foreground="{DynamicResource FgStatsLabels}"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="20,0">
+                                        <TextBlock Text="EFFICIENZA" Foreground="{DynamicResource FgMuted}" FontSize="12" HorizontalAlignment="Center"/>
+                                        <TextBlock x:Name="tbEfficienzaVotoSettimana" Text="10.0" FontSize="42" FontWeight="Black" Foreground="{DynamicResource FgBadgeVoto}" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </TabItem>
+
             <!-- TAB 4: MESE -->
-            <TabItem Header="Mese" Margin="18,0,-51,0">
+            <TabItem Header="Mese" Margin="50,0,-73,0">
                 <Grid Margin="0,20,0,0">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -357,7 +441,7 @@
             </TabItem>
 
             <!-- TAB 5: ANNO -->
-            <TabItem Header="Anno" Margin="51,1,-89,-1">
+            <TabItem Header="Anno" Margin="74,0,-111,1">
                 <Grid Margin="0,20,0,0">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>

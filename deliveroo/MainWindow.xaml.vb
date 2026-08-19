@@ -23,6 +23,7 @@ Class MainWindow
         AddHandler dgSessions.SelectionChanged, AddressOf DgSessions_SelectionChanged
         AddHandler cbMonthYear.SelectionChanged, AddressOf CbMonthYear_SelectionChanged
         AddHandler dpStatDay.SelectedDateChanged, AddressOf DpStatDay_SelectedDateChanged
+        AddHandler dpStatWeek.SelectedDateChanged, AddressOf DpStatWeek_SelectedDateChanged
         AddHandler cbYear.SelectionChanged, AddressOf CbYear_SelectionChanged
 
         LoadSessions()
@@ -31,12 +32,14 @@ Class MainWindow
 
         ' inizializza selettori specifici
         dpStatDay.SelectedDate = DateTime.Today
+        dpStatWeek.SelectedDate = DateTime.Today
         If cbYear.Items.Count > 0 Then
             cbYear.SelectedIndex = 0
         End If
 
         ' caricamento iniziale statistiche
         If dpStatDay.SelectedDate.HasValue Then LoadDailyStatistics(dpStatDay.SelectedDate.Value)
+        If dpStatWeek.SelectedDate.HasValue Then LoadWeeklyStatistics(dpStatWeek.SelectedDate.Value)
         If cbYear.SelectedItem IsNot Nothing Then
             Dim it = CType(cbYear.SelectedItem, ComboBoxItem)
             LoadAnnualStatistics(CInt(it.Tag))
@@ -256,6 +259,61 @@ Class MainWindow
         End Try
     End Sub
 
+    Private Sub LoadWeeklyStatistics(day As DateTime)
+        Try
+            Dim diff As Integer = day.DayOfWeek - DayOfWeek.Monday
+            If diff < 0 Then diff += 7
+            Dim startOfWeek As DateTime = day.AddDays(-1 * diff).Date
+            Dim endOfWeek As DateTime = startOfWeek.AddDays(6).Date
+
+            lblSettimanaRange.Content = $"Settimana: {startOfWeek:dd/MM/yyyy} - {endOfWeek:dd/MM/yyyy}"
+
+            Dim all = _db.GetAll()
+            Dim weekSessions = all.Where(Function(s) s.Date.Date >= startOfWeek AndAlso s.Date.Date <= endOfWeek).ToList()
+
+            Dim lordo As Decimal = weekSessions.Sum(Function(s) s.TotalEarnings)
+            Dim nettoBonif As Decimal = lordo * (1 - RETENTION_RATE)
+            Dim spese As Decimal = CDec(weekSessions.Sum(Function(s) If(s.Consumption > 0, (s.Km / s.Consumption) * CDbl(FUEL_PRICE), 0)))
+            Dim nettoTasca As Decimal = nettoBonif - spese
+            Dim accum As Decimal = lordo * RETENTION_RATE
+
+            If lordo > 0 Then
+                Dim efficienzaIncidenza As Decimal = (spese / lordo) * 100
+                Dim efficienzaVoto As Decimal = 10D - ((efficienzaIncidenza - 10D) * 0.2D)
+                If efficienzaVoto > 10D Then efficienzaVoto = 10D
+                If efficienzaVoto < 1D Then efficienzaVoto = 1D
+                tbEfficienzaVotoSettimana.Text = $"{efficienzaVoto:F1}"
+                lblIncidenzaSettimana.Content = $"Incidenza carburante: {efficienzaIncidenza:F1}%"
+            Else
+                tbEfficienzaVotoSettimana.Text = "-"
+                lblIncidenzaSettimana.Content = "Incidenza carburante: - %"
+            End If
+
+            tbLordoSettimana.Text = $"€ {lordo:F2}"
+            tbNettoBonificatoSettimana.Text = $"€ {nettoBonif:F2}"
+            tbSpeseCarburanteSettimana.Text = $"€ {spese:F2}"
+            tbNettoRealeTascaSettimana.Text = $"€ {nettoTasca:F2}"
+            tbAccumulo730Settimana.Text = $"€ {accum:F2}"
+
+            Dim totKm As Double = weekSessions.Sum(Function(s) s.Km)
+            Dim totDeliveries As Integer = weekSessions.Sum(Function(s) s.Deliveries)
+            Dim totLiters As Double = weekSessions.Sum(Function(s) If(s.Consumption > 0, s.Km / s.Consumption, 0))
+            Dim avgCons As Double = If(totLiters > 0, totKm / totLiters, weekSessions.Where(Function(s) s.Consumption > 0).Select(Function(s) s.Consumption).DefaultIfEmpty(0).Average())
+
+            lblKmSettimana.Content = $"Km percorsi: {totKm:F1} km"
+            lblConsegneSettimana.Content = $"Numero consegne: {totDeliveries}"
+            lblConsumoSettimana.Content = If(avgCons > 0, $"Consumo registrato: {avgCons:F1} km/litro", "Consumo registrato: - km/litro")
+        Catch ex As Exception
+            MessageBox.Show("Errore LoadWeeklyStatistics: " & ex.Message, "Errore", MessageBoxButton.OK, MessageBoxImage.Error)
+        End Try
+    End Sub
+
+    Private Sub DpStatWeek_SelectedDateChanged(sender As Object, e As SelectionChangedEventArgs)
+        If dpStatWeek.SelectedDate.HasValue Then
+            LoadWeeklyStatistics(dpStatWeek.SelectedDate.Value)
+        End If
+    End Sub
+
     Private Sub LoadAnnualStatistics(year As Integer)
         Try
             Dim all = _db.GetAll()
@@ -312,6 +370,11 @@ Class MainWindow
         ' Aggiorna statistiche giorno se selezionato
         If dpStatDay.SelectedDate.HasValue Then
             LoadDailyStatistics(dpStatDay.SelectedDate.Value)
+        End If
+
+        ' Aggiorna statistiche settimana se selezionato
+        If dpStatWeek.SelectedDate.HasValue Then
+            LoadWeeklyStatistics(dpStatWeek.SelectedDate.Value)
         End If
 
         ' Aggiorna statistiche mese
