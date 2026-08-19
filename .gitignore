@@ -38,3 +38,6 @@ bld/
 Thumbs.db
 ehthumbs.db
 ehthumbs_vista.db
+
+# Archives
+*.zip
