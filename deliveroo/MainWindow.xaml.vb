@@ -144,6 +144,7 @@ Class MainWindow
             tbLordoMensile.Text = $"€ {lordoMensile:F2}"
             tbNettoBonificato.Text = $"€ {nettoBonificato:F2}"
             tbSpeseCarburante.Text = $"€ {speseCarburante:F2}"
+            tbNettoBonificoStimato.Text = $"€ {nettoBonificato:F2}"
             tbNettoRealeTasca.Text = $"€ {nettoRealeTasca:F2}"
             tbAccumulo730.Text = $"€ {accumulo730:F2}"
 
@@ -344,6 +345,7 @@ Class MainWindow
             tbLordoAnno.Text = $"€ {lordo:F2}"
             tbNettoBonificatoAnno.Text = $"€ {nettoBonif:F2}"
             tbSpeseCarburanteAnno.Text = $"€ {spese:F2}"
+            tbNettoBonificoStimatoAnno.Text = $"€ {nettoBonif:F2}"
             tbNettoRealeTascaAnno.Text = $"€ {nettoTasca:F2}"
             tbAccumulo730Anno.Text = $"€ {accum:F2}"
             tbNettoTotale730Anno.Text = $"€ {totaleConRimborso:F2}"

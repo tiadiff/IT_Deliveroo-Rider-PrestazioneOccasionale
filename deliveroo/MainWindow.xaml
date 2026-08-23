@@ -410,9 +410,16 @@
                                 </Border>
                                 <Border Style="{StaticResource ModernCardBase}" Width="350" Background="{DynamicResource BgCardNettoR}" BorderBrush="{DynamicResource BorderCardNettoR}" BorderThickness="3">
                                     <StackPanel>
-                                        <TextBlock FontSize="17" FontWeight="Bold" Foreground="{DynamicResource FgCardNettoR}"><Run Text="Nett"/><Run Text="o"/><Run Language="it-it" Text=" "/><Run Text="(bonifico stimato)"/></TextBlock>
-                                        <TextBlock x:Name="tbNettoRealeTasca" Text="€ 0.00" FontSize="36" FontWeight="Black" Foreground="{DynamicResource FgCardNettoR}" Margin="0,5,0,0"/>
-                                        <TextBlock Text="Soldi che finiscono in tasca" FontSize="12" Foreground="{DynamicResource SubFgCardNettoR}" Margin="0,5,0,0" FontStyle="Italic"/>
+                                        <TextBlock FontSize="17" FontWeight="Bold" Foreground="{DynamicResource FgCardNettoR}"><Run Text="Netto (bonifico stimato)"/></TextBlock>
+                                        <TextBlock x:Name="tbNettoBonificoStimato" Text="€ 0.00" FontSize="36" FontWeight="Black" Foreground="{DynamicResource FgCardNettoR}" Margin="0,5,0,0"/>
+                                        <TextBlock Text="Importo stimato bonifico Deliveroo" FontSize="12" Foreground="{DynamicResource SubFgCardNettoR}" Margin="0,5,0,0" FontStyle="Italic"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource ModernCardBase}" Width="350" Background="{DynamicResource BgCardTotale730}" BorderBrush="{DynamicResource BorderCardTotale730}" BorderThickness="3">
+                                    <StackPanel>
+                                        <TextBlock FontSize="17" FontWeight="Bold" Foreground="{DynamicResource FgCardTotale730}"><Run Text="Netto reale mese"/></TextBlock>
+                                        <TextBlock x:Name="tbNettoRealeTasca" Text="€ 0.00" FontSize="36" FontWeight="Black" Foreground="{DynamicResource FgCardTotale730}" Margin="0,5,0,0"/>
+                                        <TextBlock Text="Soldi che finiscono in tasca (Bonifico - Benzina)" FontSize="12" Foreground="{DynamicResource SubFgCardTotale730}" Margin="0,5,0,0" FontStyle="Italic"/>
                                     </StackPanel>
                                 </Border>
                             </WrapPanel>
@@ -480,11 +487,18 @@
                                         <TextBlock FontSize="11" Foreground="{DynamicResource FgMuted}" FontStyle="Italic"><Run Text="Rimborsati l'anno fiscale successivo"/><LineBreak/><Run/></TextBlock>
                                     </StackPanel>
                                 </Border>
-                                <Border Style="{StaticResource ModernCardBase}" Width="291" Background="{DynamicResource BgCardNettoR}" BorderBrush="{DynamicResource BorderCardNettoR}" BorderThickness="3">
+                                <Border Style="{StaticResource ModernCardBase}" Width="350" Background="{DynamicResource BgCardNettoR}" BorderBrush="{DynamicResource BorderCardNettoR}" BorderThickness="3">
                                     <StackPanel>
-                                        <TextBlock FontSize="17" FontWeight="Bold" Foreground="{DynamicResource FgCardNettoR}"><Run Text="Guadagno "/><Run Text="Netto "/></TextBlock>
-                                        <TextBlock x:Name="tbNettoRealeTascaAnno" Text="€ 0.00" FontSize="36" FontWeight="Black" Foreground="{DynamicResource FgCardNettoR}" Margin="0,5,0,0"/>
-                                        <TextBlock Text="Soldi che finiscono in tasca (Bonifici - Benzina)" FontSize="12" Foreground="{DynamicResource SubFgCardNettoR}" Margin="0,5,0,0" FontStyle="Italic"/>
+                                        <TextBlock FontSize="17" FontWeight="Bold" Foreground="{DynamicResource FgCardNettoR}"><Run Language="it-it" Text="Guadagno netto"/></TextBlock>
+                                        <TextBlock x:Name="tbNettoBonificoStimatoAnno" Text="€ 0.00" FontSize="36" FontWeight="Black" Foreground="{DynamicResource FgCardNettoR}" Margin="0,5,0,0"/>
+                                        <TextBlock Text="Importo stimato bonifici Deliveroo" FontSize="12" Foreground="{DynamicResource SubFgCardNettoR}" Margin="0,5,0,0" FontStyle="Italic"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource ModernCardBase}" Width="350" Background="{DynamicResource BgCardTotale730}" BorderBrush="{DynamicResource BorderCardTotale730}" BorderThickness="3">
+                                    <StackPanel>
+                                        <TextBlock FontSize="17" FontWeight="Bold" Foreground="{DynamicResource FgCardTotale730}" Text="Netto reale (-carburante)"/>
+                                        <TextBlock x:Name="tbNettoRealeTascaAnno" Text="€ 0.00" FontSize="36" FontWeight="Black" Foreground="{DynamicResource FgCardTotale730}" Margin="0,5,0,0"/>
+                                        <TextBlock Text="Soldi che finiscono in tasca (Bonifici - Benzina)" FontSize="12" Foreground="{DynamicResource SubFgCardTotale730}" Margin="0,5,0,0" FontStyle="Italic"/>
                                     </StackPanel>
                                 </Border>
                                 <Border Style="{StaticResource ModernCardBase}" Width="350" Background="{DynamicResource BgCardTotale730}" BorderBrush="{DynamicResource BorderCardTotale730}" BorderThickness="3">
