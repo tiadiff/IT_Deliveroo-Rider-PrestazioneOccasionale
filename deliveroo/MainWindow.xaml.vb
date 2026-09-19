@@ -3,7 +3,6 @@ Imports System.Globalization
 Class MainWindow
     Private _db As deliveroo.DatabaseManager
     Private _editingSession As deliveroo.WorkSessionModel = Nothing
-    Private Const FUEL_PRICE As Decimal = 2D
     Private Const RETENTION_RATE As Decimal = 0.2D
 
     Public Sub New()
@@ -125,7 +124,7 @@ Class MainWindow
 
             Dim lordoMensile As Decimal = monthlySessions.Sum(Function(s) s.TotalEarnings)
             Dim nettoBonificato As Decimal = lordoMensile * (1 - RETENTION_RATE)
-            Dim speseCarburante As Decimal = CDec(monthlySessions.Sum(Function(s) If(s.Consumption > 0, (s.Km / s.Consumption) * CDbl(FUEL_PRICE), 0)))
+            Dim speseCarburante As Decimal = CDec(monthlySessions.Sum(Function(s) If(s.Consumption > 0, (s.Km / s.Consumption) * s.FuelPrice, 0)))
             Dim nettoRealeTasca As Decimal = nettoBonificato - speseCarburante
             Dim accumulo730 As Decimal = lordoMensile * RETENTION_RATE
 
@@ -225,7 +224,7 @@ Class MainWindow
 
             Dim lordo As Decimal = daySessions.Sum(Function(s) s.TotalEarnings)
             Dim nettoBonif As Decimal = lordo * (1 - RETENTION_RATE)
-            Dim spese As Decimal = CDec(daySessions.Sum(Function(s) If(s.Consumption > 0, (s.Km / s.Consumption) * CDbl(FUEL_PRICE), 0)))
+            Dim spese As Decimal = CDec(daySessions.Sum(Function(s) If(s.Consumption > 0, (s.Km / s.Consumption) * s.FuelPrice, 0)))
             Dim nettoTasca As Decimal = nettoBonif - spese
             Dim accum As Decimal = lordo * RETENTION_RATE
 
@@ -274,7 +273,7 @@ Class MainWindow
 
             Dim lordo As Decimal = weekSessions.Sum(Function(s) s.TotalEarnings)
             Dim nettoBonif As Decimal = lordo * (1 - RETENTION_RATE)
-            Dim spese As Decimal = CDec(weekSessions.Sum(Function(s) If(s.Consumption > 0, (s.Km / s.Consumption) * CDbl(FUEL_PRICE), 0)))
+            Dim spese As Decimal = CDec(weekSessions.Sum(Function(s) If(s.Consumption > 0, (s.Km / s.Consumption) * s.FuelPrice, 0)))
             Dim nettoTasca As Decimal = nettoBonif - spese
             Dim accum As Decimal = lordo * RETENTION_RATE
 
@@ -323,7 +322,7 @@ Class MainWindow
 
             Dim lordo As Decimal = yearSessions.Sum(Function(s) s.TotalEarnings)
             Dim nettoBonif As Decimal = lordo * (1 - RETENTION_RATE)
-            Dim spese As Decimal = CDec(yearSessions.Sum(Function(s) If(s.Consumption > 0, (s.Km / s.Consumption) * CDbl(FUEL_PRICE), 0)))
+            Dim spese As Decimal = CDec(yearSessions.Sum(Function(s) If(s.Consumption > 0, (s.Km / s.Consumption) * s.FuelPrice, 0)))
             Dim nettoTasca As Decimal = nettoBonif - spese
             Dim accum As Decimal = lordo * RETENTION_RATE
 
@@ -428,6 +427,15 @@ Class MainWindow
             End If
         End If
 
+        Dim parsedFuelPrice As Double = 2.0
+        If Not String.IsNullOrWhiteSpace(tbFuelPrice.Text) Then
+            Dim cleanFuelPrice = tbFuelPrice.Text.Trim().Replace(","c, "."c)
+            If Not Double.TryParse(cleanFuelPrice, NumberStyles.AllowDecimalPoint Or NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, parsedFuelPrice) Then
+                MessageBox.Show("Inserisci un prezzo benzina valido (es. 1.85 o 1,85).", "Errore", MessageBoxButton.OK, MessageBoxImage.Warning)
+                Return
+            End If
+        End If
+
         Try
             Dim wasEditing As Boolean = (_editingSession IsNot Nothing)
 
@@ -437,6 +445,7 @@ Class MainWindow
                 _editingSession.Deliveries = parsedInt
                 _editingSession.Km = parsedDouble
                 _editingSession.Consumption = parsedConsumption
+                _editingSession.FuelPrice = parsedFuelPrice
                 _db.Update(_editingSession)
                 btnSave.Content = "Salva"
                 _editingSession = Nothing
@@ -446,7 +455,8 @@ Class MainWindow
                     .TotalEarnings = parsedDecimal,
                     .Deliveries = parsedInt,
                     .Km = parsedDouble,
-                    .Consumption = parsedConsumption
+                    .Consumption = parsedConsumption,
+                    .FuelPrice = parsedFuelPrice
                 }
                 _db.Insert(session)
                 MessageBox.Show("Nuova sessione registrata con successo!", "Conferma", MessageBoxButton.OK, MessageBoxImage.Information)
@@ -474,6 +484,7 @@ Class MainWindow
         tbDeliveries.Text = String.Empty
         tbKm.Text = String.Empty
         tbConsumption.Text = String.Empty
+        tbFuelPrice.Text = "2.00"
     End Sub
 
     Private Sub LoadSessions()
@@ -505,6 +516,7 @@ Class MainWindow
         tbDeliveries.Text = _editingSession.Deliveries.ToString()
         tbKm.Text = _editingSession.Km.ToString("0.##", CultureInfo.InvariantCulture)
         tbConsumption.Text = If(_editingSession.Consumption > 0, _editingSession.Consumption.ToString("0.##", CultureInfo.InvariantCulture), "")
+        tbFuelPrice.Text = _editingSession.FuelPrice.ToString("0.##", CultureInfo.InvariantCulture)
         btnSave.Content = "Aggiorna"
         MainTabControl.SelectedIndex = 0
     End Sub

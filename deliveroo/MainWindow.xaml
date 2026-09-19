@@ -143,13 +143,21 @@
                                 <Label Content="Km percorsi:" Foreground="{DynamicResource FgText}" VerticalAlignment="Center"/>
                                 <TextBox x:Name="tbKm" Grid.Column="1"/>
                             </Grid>
-                            <Grid Margin="0,0,0,25">
+                            <Grid Margin="0,0,0,15">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="140"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <Label Content="Consumo (km/litro):" Foreground="{DynamicResource FgText}" VerticalAlignment="Center" Grid.ColumnSpan="2" Margin="0,0,11,0"/>
                                 <TextBox x:Name="tbConsumption" Grid.Column="1" Margin="27,0,0,0"/>
+                            </Grid>
+                            <Grid Margin="0,0,0,25">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="140"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Label Content="Prezzo Benzina (€/L):" Foreground="{DynamicResource FgText}" VerticalAlignment="Center" Grid.ColumnSpan="2" Margin="0,0,11,0"/>
+                                <TextBox x:Name="tbFuelPrice" Grid.Column="1" Text="2.00" Margin="27,0,0,0"/>
                             </Grid>
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                                 <Button x:Name="btnSave" Content="Salva" Background="{DynamicResource BtnThemeBg}" Foreground="{DynamicResource BtnThemeFg}" Width="266"/>

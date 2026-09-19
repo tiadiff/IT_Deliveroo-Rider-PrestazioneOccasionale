@@ -23,6 +23,14 @@ Namespace deliveroo
                 Dim cmd = conn.CreateCommand()
                 cmd.CommandText = "CREATE TABLE IF NOT EXISTS WorkSessions (Id INTEGER PRIMARY KEY AUTOINCREMENT, Date TEXT NOT NULL, TotalEarnings REAL, Deliveries INTEGER, Km REAL, Consumption REAL);"
                 cmd.ExecuteNonQuery()
+
+                Try
+                    Dim cmdAddCol = conn.CreateCommand()
+                    cmdAddCol.CommandText = "ALTER TABLE WorkSessions ADD COLUMN FuelPrice REAL DEFAULT 2.0;"
+                    cmdAddCol.ExecuteNonQuery()
+                Catch ex As Exception
+                    ' Ignore if column already exists
+                End Try
             End Using
         End Sub
 
@@ -30,12 +38,13 @@ Namespace deliveroo
             Using conn = New SQLiteConnection(_connectionString)
                 conn.Open()
                 Dim cmd = conn.CreateCommand()
-                cmd.CommandText = "INSERT INTO WorkSessions (Date, TotalEarnings, Deliveries, Km, Consumption) VALUES (@Date, @TotalEarnings, @Deliveries, @Km, @Consumption);"
+                cmd.CommandText = "INSERT INTO WorkSessions (Date, TotalEarnings, Deliveries, Km, Consumption, FuelPrice) VALUES (@Date, @TotalEarnings, @Deliveries, @Km, @Consumption, @FuelPrice);"
                 cmd.Parameters.AddWithValue("@Date", session.Date.ToString("yyyy-MM-dd"))
                 cmd.Parameters.AddWithValue("@TotalEarnings", session.TotalEarnings)
                 cmd.Parameters.AddWithValue("@Deliveries", session.Deliveries)
                 cmd.Parameters.AddWithValue("@Km", session.Km)
                 cmd.Parameters.AddWithValue("@Consumption", session.Consumption)
+                cmd.Parameters.AddWithValue("@FuelPrice", session.FuelPrice)
                 cmd.ExecuteNonQuery()
             End Using
         End Sub
@@ -47,7 +56,7 @@ Namespace deliveroo
             Using conn = New SQLiteConnection(_connectionString)
                 conn.Open()
                 Dim cmd = conn.CreateCommand()
-                cmd.CommandText = "SELECT Id, Date, TotalEarnings, Deliveries, Km, Consumption FROM WorkSessions ORDER BY Date DESC;"
+                cmd.CommandText = "SELECT Id, Date, TotalEarnings, Deliveries, Km, Consumption, FuelPrice FROM WorkSessions ORDER BY Date DESC;"
                 Using reader = cmd.ExecuteReader()
                     While reader.Read()
                         Dim rawDateStr = reader("Date").ToString()
@@ -72,7 +81,8 @@ Namespace deliveroo
                     .TotalEarnings = Convert.ToDecimal(reader("TotalEarnings")),
                     .Deliveries = Convert.ToInt32(reader("Deliveries")),
                     .Km = Convert.ToDouble(reader("Km")),
-                    .Consumption = Convert.ToDouble(reader("Consumption"))
+                    .Consumption = Convert.ToDouble(reader("Consumption")),
+                    .FuelPrice = If(reader("FuelPrice") Is DBNull.Value, 2.0, Convert.ToDouble(reader("FuelPrice")))
                 }
                         list.Add(s)
                     End While
@@ -85,13 +95,14 @@ Namespace deliveroo
             Using conn = New SQLiteConnection(_connectionString)
                 conn.Open()
                 Dim cmd = conn.CreateCommand()
-                cmd.CommandText = "UPDATE WorkSessions SET Date=@Date, TotalEarnings=@TotalEarnings, Deliveries=@Deliveries, Km=@Km, Consumption=@Consumption WHERE Id=@Id;"
+                cmd.CommandText = "UPDATE WorkSessions SET Date=@Date, TotalEarnings=@TotalEarnings, Deliveries=@Deliveries, Km=@Km, Consumption=@Consumption, FuelPrice=@FuelPrice WHERE Id=@Id;"
                 cmd.Parameters.AddWithValue("@Id", session.Id)
                 cmd.Parameters.AddWithValue("@Date", session.Date.ToString("yyyy-MM-dd"))
                 cmd.Parameters.AddWithValue("@TotalEarnings", session.TotalEarnings)
                 cmd.Parameters.AddWithValue("@Deliveries", session.Deliveries)
                 cmd.Parameters.AddWithValue("@Km", session.Km)
                 cmd.Parameters.AddWithValue("@Consumption", session.Consumption)
+                cmd.Parameters.AddWithValue("@FuelPrice", session.FuelPrice)
                 cmd.ExecuteNonQuery()
             End Using
         End Sub

@@ -6,5 +6,6 @@ Namespace deliveroo
         Public Property Deliveries As Integer
         Public Property Km As Double
         Public Property Consumption As Double
+        Public Property FuelPrice As Double = 2.0
     End Class
 End Namespace
