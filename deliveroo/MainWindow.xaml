@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         Title="Rider Dashboard" Height="750" Width="1050"
         Background="{DynamicResource BgWindow}" Foreground="{DynamicResource FgText}"
-        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" Icon="/deliverooo.png" ResizeMode="NoResize">
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI" ResizeMode="NoResize">
 
     <Window.Resources>
         <!-- OMBRE (Effetto "Cozy & Juicy" mantenuto) -->
