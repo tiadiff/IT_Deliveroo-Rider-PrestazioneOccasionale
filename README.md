@@ -2,6 +2,7 @@
 
 [![Ultima versione](https://img.shields.io/github/v/release/tiadiff/IT_Deliveroo-Rider-PrestazioneOccasionale?label=versione)](https://github.com/tiadiff/IT_Deliveroo-Rider-PrestazioneOccasionale/releases/latest)
 ![Windows 10 e 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6)
+[![Licenza MIT](https://img.shields.io/badge/licenza-MIT-blue)](LICENSE)
 
 Un'app gratuita per Windows per i rider di **Deliveroo, Glovo** e simili che lavorano con **prestazione occasionale**. Inserisci incasso e chilometri, e vedi quanto arriva sul conto dopo la **ritenuta d'acconto del 20%** e quanto resta tolto il carburante.
 
@@ -65,4 +66,6 @@ L'app è scritta in VB.NET con WPF e SQLite.
 
 Hai trovato un errore nei conti o ti manca una funzione? Apri una [issue](https://github.com/tiadiff/IT_Deliveroo-Rider-PrestazioneOccasionale/issues), anche se non sai programmare.
 
-Progetto indipendente, non affiliato a Deliveroo o Glovo.
+## Licenza
+
+[MIT](LICENSE). Progetto indipendente, non affiliato a Deliveroo o Glovo.
