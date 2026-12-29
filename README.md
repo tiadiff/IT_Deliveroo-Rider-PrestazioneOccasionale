@@ -1,64 +1,68 @@
-# 🚴‍♂️ Deliveroo Rider - Prestazione Occasionale
+# Calcolo guadagni per rider con prestazione occasionale
 
-> **Un'applicazione Desktop WPF per il monitoraggio delle sessioni di lavoro, il calcolo automatico dei guadagni netti e l'analisi statistica per i rider Deliveroo con contratto di Prestazione Occasionale.**
+[![Ultima versione](https://img.shields.io/github/v/release/tiadiff/IT_Deliveroo-Rider-PrestazioneOccasionale?label=versione)](https://github.com/tiadiff/IT_Deliveroo-Rider-PrestazioneOccasionale/releases/latest)
+![Windows 10 e 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6)
 
-Questo strumento è progettato specificamente per semplificare la vita dei rider che operano con ritenuta d'acconto, permettendo di tenere traccia in modo preciso delle proprie sessioni di lavoro. Grazie a un'interfaccia intuitiva e a potenti strumenti di calcolo, l'applicazione non si limita a registrare i guadagni lordi, ma calcola in automatico i guadagni netti, deducendo la ritenuta d'acconto e i costi stimati del carburante.
+Un'app gratuita per Windows per i rider di **Deliveroo, Glovo** e simili che lavorano con **prestazione occasionale**. Inserisci incasso e chilometri, e vedi quanto arriva sul conto dopo la **ritenuta d'acconto del 20%** e quanto resta tolto il carburante.
 
-## ✨ Funzionalità Principali
+![Riepilogo della giornata di un rider con prestazione occasionale: lordo, bonifico dopo la ritenuta del 20%, carburante, credito per il 730 e guadagno netto](docs/images/calcolo-guadagni-rider-prestazione-occasionale.png)
 
-- **📝 Gestione Sessioni di Lavoro**: Inserisci, modifica ed elimina facilmente le tue sessioni di lavoro giornaliere. Registra data, guadagno lordo, numero di consegne, chilometri percorsi e consumo del veicolo.
-- **💰 Calcolo del Netto (Prestazione Occasionale)**: Il sistema calcola automaticamente il guadagno netto applicando la ritenuta d'acconto (20%) prevista per le prestazioni occasionali, e sottraendo i costi stimati del carburante.
-- **📊 Statistiche Dettagliate**: Visualizza report completi sulle tue performance. L'app genera statistiche giornaliere, mensili e annuali per aiutarti a comprendere meglio i tuoi trend di guadagno.
-- **📈 Grafici Integrati**: Analizza i tuoi dati visivamente grazie all'integrazione con *LiveChartsCore*, che offre grafici chiari e dinamici per il monitoraggio delle entrate e delle consegne nel tempo.
-- **🌓 Tema Chiaro/Scuro**: Lavora comodamente in qualsiasi condizione di luce. L'app supporta il cambio rapido tra modalità chiara e scura (Dark Mode), salvando la tua preferenza.
-- **🗄️ Database Locale**: Tutti i tuoi dati sono salvati in sicurezza localmente su un database SQLite leggero e veloce, senza necessità di connessioni a server cloud.
+**[Scarica l'app](https://github.com/tiadiff/IT_Deliveroo-Rider-PrestazioneOccasionale/releases/latest)** · [Come si usa](#come-si-usa) · [Come fa i conti](#come-fa-i-conti) · [Domande frequenti](#domande-frequenti)
 
-## 🛠️ Tecnologie Utilizzate
+Hai la partita IVA? Usa la [versione per il regime forfettario](https://github.com/tiadiff/IT_Deliveroo-Rider-P.IVA), con INPS e imposta sostitutiva.
 
-Questo progetto è stato sviluppato utilizzando moderne tecnologie dell'ecosistema .NET:
+## Cosa fa
 
-- **Linguaggio**: Visual Basic .NET (VB.NET)
-- **Framework**: .NET (Windows Presentation Foundation - WPF)
-- **Database**: SQLite (`System.Data.SQLite`)
-- **Grafici**: `LiveChartsCore.SkiaSharpView.WPF`
+- **Registra le sessioni:** incasso, consegne, chilometri, consumo del mezzo e prezzo del carburante di quel giorno.
+- **Separa il bonifico dal guadagno:** quanto ti viene pagato e quanto ti resta dopo il pieno.
+- **Tiene il conto delle ritenute** che potrai far valere nel 730.
+- **Riassume** per giorno, settimana, mese e anno.
+- **Dà un voto da 1 a 10** a ogni periodo, in base a quanto il carburante pesa sull'incasso.
+- **I dati restano sul tuo PC.** Nessun account e nessun invio in rete.
+- **Tema chiaro e scuro.**
 
-## 🚀 Come Iniziare
+## Come si usa
 
-### Prerequisiti
+1. Scarica lo ZIP dell'[ultima versione](https://github.com/tiadiff/IT_Deliveroo-Rider-PrestazioneOccasionale/releases/latest), estrailo e avvia `deliveroo.exe`. Serve il [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/it-it/download/dotnet/10.0).
+2. In **Sessione** inserisci i dati della giornata.
+3. In **Giorno**, **Settimana**, **Mese** e **Anno** trovi i conti.
+4. In **Storico** puoi correggere o cancellare le sessioni.
 
-- [SDK / Runtime .NET](https://dotnet.microsoft.com/download) installato sul tuo computer.
-- Visual Studio (per compilare o modificare il codice sorgente).
+## Come fa i conti
 
-### Installazione ed Esecuzione
+| Voce | Calcolo |
+| :--- | :--- |
+| Ritenuta d'acconto | incasso lordo × 20% |
+| Bonifico | incasso lordo − ritenuta |
+| Carburante | chilometri ÷ consumo (km/l) × prezzo al litro |
+| **Netto** | **bonifico − carburante** |
 
-1. Clona questo repository sul tuo computer locale:
-   ```bash
-   git clone https://github.com/tiadiff/Deliveroo-Rider-PrestazioneOccasionale.git
-   ```
-2. Apri la soluzione `deliveroo.slnx` (o il file di progetto `deliveroo.vbproj` nella cartella `deliveroo`) con Visual Studio.
-3. Seleziona la configurazione di rilascio (**Release**), come da best practice per le app .NET.
-4. Compila ed esegui il progetto premendo `F5` o avviandolo dal menu.
-5. Il database SQLite verrà creato e gestito automaticamente al primo avvio dell'applicazione.
+**Un esempio.** Con 169,00 € di incasso e 41,18 € di carburante, la ritenuta è 33,80 € e il bonifico 135,20 €. Restano 94,02 €.
 
-## 📸 Interfaccia Utente
+La ritenuta è un anticipo sulle imposte. Con la dichiarazione dei redditi può tornare indietro, in tutto o in parte, secondo il tuo reddito dell'anno.
 
-L'app fornisce una dashboard centrale da cui è possibile:
-- Aggiungere una nuova sessione inserendo i dati relativi ai km percorsi, carburante e importi lordi.
-- Visualizzare lo storico nella griglia dati e navigare tra i mesi.
-- Consultare la reportistica giornaliera e annuale, supportata dai grafici.
+> Sono stime, utili per organizzarsi. L'app non calcola i contributi INPS dovuti quando i compensi occasionali superano 5.000 € in un anno. Per la dichiarazione rivolgiti a un CAF o a un commercialista.
 
-<img width="811" height="489" alt="image" src="https://github.com/user-attachments/assets/63b7c301-b061-4cab-b192-6af290b257bf" />
+## Domande frequenti
 
-## 🤝 Contributi
+**Vado in bici o con un mezzo elettrico.** Lascia a zero il consumo: il carburante non viene contato.
 
-I contributi sono ben accetti! Se hai un'idea per migliorare l'applicazione:
+**Come faccio una copia dei dati?** Sono nel file `deliveroo.db`, nella cartella dell'app. Copialo, e rimettilo al suo posto dopo un aggiornamento.
 
-1. Fai un Fork del progetto
-2. Crea il tuo Feature Branch (`git checkout -b feature/NuovaFunzione`)
-3. Fai il Commit dei tuoi cambiamenti (`git commit -m 'Aggiunta nuova fantastica funzione'`)
-4. Fai il Push sul Branch (`git push origin feature/NuovaFunzione`)
-5. Apri una Pull Request
+## Compilare dal codice
 
-## 📄 Licenza
+Servono Windows e il [.NET 10 SDK](https://dotnet.microsoft.com/it-it/download/dotnet/10.0).
 
-Questo progetto è Open Source. Puoi consultare il codice, modificarlo ed espanderlo secondo le tue necessità.
+```powershell
+git clone https://github.com/tiadiff/IT_Deliveroo-Rider-PrestazioneOccasionale.git
+cd IT_Deliveroo-Rider-PrestazioneOccasionale
+dotnet run --project deliveroo/deliveroo.vbproj -c Release
+```
+
+L'app è scritta in VB.NET con WPF e SQLite.
+
+## Contribuire
+
+Hai trovato un errore nei conti o ti manca una funzione? Apri una [issue](https://github.com/tiadiff/IT_Deliveroo-Rider-PrestazioneOccasionale/issues), anche se non sai programmare.
+
+Progetto indipendente, non affiliato a Deliveroo o Glovo.
