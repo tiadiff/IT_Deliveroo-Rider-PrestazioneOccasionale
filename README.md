@@ -10,6 +10,8 @@ Un'app gratuita per Windows per i rider di **Deliveroo, Glovo** e simili che lav
 
 **[Scarica l'app](https://github.com/tiadiff/IT_Deliveroo-Rider-PrestazioneOccasionale/releases/latest)** · [Come si usa](#come-si-usa) · [Come fa i conti](#come-fa-i-conti) · [Domande frequenti](#domande-frequenti)
 
+**Ti serve un conto al volo, anche dal telefono?** C'è il [calcolatore web](https://tiadiff.github.io/calcolo-tasse-rider/prestazione-occasionale/), con le stesse formule e senza installare niente.
+
 Hai la partita IVA? Usa la [versione per il regime forfettario](https://github.com/tiadiff/IT_Deliveroo-Rider-P.IVA), con INPS e imposta sostitutiva.
 
 ## Cosa fa
@@ -47,6 +49,8 @@ La ritenuta è un anticipo sulle imposte. Con la dichiarazione dei redditi può 
 ## Domande frequenti
 
 **Vado in bici o con un mezzo elettrico.** Lascia a zero il consumo: il carburante non viene contato.
+
+**Le regole del 2026 cambiano i conti?** Sì, se il rapporto con la piattaforma diventa da dipendente: in quel caso tasse e contributi li trattiene l'azienda. [Che cosa è cambiato](https://tiadiff.github.io/calcolo-tasse-rider/prestazione-occasionale/#regole-2026).
 
 **Come faccio una copia dei dati?** Sono nel file `deliveroo.db`, nella cartella dell'app. Copialo, e rimettilo al suo posto dopo un aggiornamento.
 
